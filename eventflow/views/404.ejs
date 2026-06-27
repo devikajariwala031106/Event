@@ -1,0 +1,21 @@
+<section class="error-page">
+    <div class="error-bg">
+        <div class="error-orb error-orb-1"></div>
+        <div class="error-orb error-orb-2"></div>
+    </div>
+    <div class="container position-relative text-center">
+        <div class="error-content">
+            <div class="error-number">404</div>
+            <h2 class="error-title">Page Not Found</h2>
+            <p class="error-message"><%= message || 'The page you are looking for does not exist or has been moved.' %></p>
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary-custom">
+                    <i class="bi bi-house-fill me-2"></i>Go Home
+                </a>
+                <a href="/events" class="btn btn-outline-custom">
+                    <i class="bi bi-calendar3 me-2"></i>Browse Events
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

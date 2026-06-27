@@ -1,0 +1,180 @@
+<section class="hero-section">
+    <div class="hero-bg">
+        <div class="hero-gradient"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-hero">
+            <div class="col-lg-6 hero-content">
+                <div class="hero-eyebrow">
+                    <i class="bi bi-stars"></i>
+                    <span>The Premier Event Platform</span>
+                </div>
+                <h1 class="hero-title">
+                    Extraordinary<br>
+                    <span class="hero-title-accent">Events</span> Begin<br>
+                    Right Here
+                </h1>
+                <p class="hero-description">
+                    Discover, create, and manage world-class events. From intimate workshops to grand festivals — your next unforgettable experience is just one click away.
+                </p>
+                <div class="hero-actions">
+                    <a href="/events" class="btn btn-hero-primary">
+                        <span>Explore Events</span>
+                        <i class="bi bi-arrow-right-circle-fill"></i>
+                    </a>
+                    <a href="/events/create" class="btn btn-hero-secondary">
+                        <i class="bi bi-plus-circle"></i>
+                        <span>Host an Event</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number"><%= totalEvents %>+</span>
+                        <span class="stat-label">Total Events</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-number"><%= upcomingEvents %></span>
+                        <span class="stat-label">Upcoming</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-number"><%= categories.length %></span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-visual d-none d-lg-block">
+                <div class="hero-card-stack">
+                    <div class="floating-card card-1">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt="Event">
+                        <div class="floating-card-info">
+                            <span class="fc-badge">Conference</span>
+                            <p>Tech Summit 2025</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80" alt="Event">
+                        <div class="floating-card-info">
+                            <span class="fc-badge fc-badge-concert">Concert</span>
+                            <p>Sound of Summer</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400&q=80" alt="Event">
+                        <div class="floating-card-info">
+                            <span class="fc-badge fc-badge-festival">Festival</span>
+                            <p>Urban Arts Fest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll-indicator">
+        <div class="scroll-dot"></div>
+        <span>Scroll to explore</span>
+    </div>
+</section>
+
+<section class="categories-strip">
+    <div class="container">
+        <div class="categories-scroll">
+            <% categories.forEach(cat => { %>
+            <a href="/events?category=<%= cat %>" class="category-pill">
+                <i class="bi bi-tag-fill"></i><%= cat %>
+            </a>
+            <% }) %>
+        </div>
+    </div>
+</section>
+
+<section class="featured-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">Featured Events</div>
+            <h2 class="section-title">Upcoming <span>Highlights</span></h2>
+            <p class="section-subtitle">Hand-picked experiences you won't want to miss</p>
+        </div>
+
+        <% if (featuredEvents.length === 0) { %>
+        <div class="empty-state">
+            <div class="empty-icon"><i class="bi bi-calendar-x"></i></div>
+            <h3>No events yet</h3>
+            <p>Be the first to create an extraordinary event.</p>
+            <a href="/events/create" class="btn btn-primary-custom">
+                <i class="bi bi-plus-lg me-2"></i>Create First Event
+            </a>
+        </div>
+        <% } else { %>
+        <div class="events-grid">
+            <% featuredEvents.forEach(event => { %>
+                <%- include('./partials/eventCard', { event }) %>
+            <% }) %>
+        </div>
+        <div class="text-center mt-5">
+            <a href="/events" class="btn btn-outline-custom">
+                View All Events <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+        <% } %>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-eyebrow">Why EventFlow</div>
+            <h2 class="section-title">Everything You <span>Need</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h4>Quick Setup</h4>
+                    <p>Launch your event in minutes with our intuitive creation flow. No technical expertise required.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card feature-card-mid">
+                    <div class="feature-icon-wrap">
+                        <i class="bi bi-grid-3x3-gap-fill"></i>
+                    </div>
+                    <h4>Smart Organization</h4>
+                    <p>Categorize, filter, and sort events effortlessly. Find exactly what you're looking for, fast.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <i class="bi bi-phone-fill"></i>
+                    </div>
+                    <h4>Fully Responsive</h4>
+                    <p>Beautiful on every device. Manage your events from desktop, tablet, or mobile with ease.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card">
+            <div class="cta-orb cta-orb-1"></div>
+            <div class="cta-orb cta-orb-2"></div>
+            <div class="cta-content">
+                <h2>Ready to Create Something<br><span>Extraordinary?</span></h2>
+                <p>Join the community of event organizers who trust EventFlow to bring their vision to life.</p>
+                <a href="/events/create" class="btn btn-cta-main">
+                    <i class="bi bi-rocket-takeoff-fill me-2"></i>
+                    Start Creating
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

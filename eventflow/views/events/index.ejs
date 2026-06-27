@@ -1,0 +1,87 @@
+<section class="page-hero page-hero-events">
+    <div class="page-hero-bg"></div>
+    <div class="container position-relative">
+        <div class="page-hero-content text-center">
+            <div class="section-eyebrow">Discover</div>
+            <h1 class="page-hero-title">All <span>Events</span></h1>
+            <p class="page-hero-subtitle">Browse, filter, and find events that inspire you</p>
+        </div>
+    </div>
+</section>
+
+<section class="events-filter-section">
+    <div class="container">
+        <div class="filter-card">
+            <form action="/events" method="GET" id="filterForm">
+                <div class="row g-3 align-items-end">
+                    <div class="col-lg-4 col-md-6">
+                        <label class="filter-label">Search Events</label>
+                        <div class="search-input-wrap">
+                            <i class="bi bi-search search-icon"></i>
+                            <input type="text" name="search" class="form-control filter-input" placeholder="Event name, organizer, venue..." value="<%= search %>">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label class="filter-label">Category</label>
+                        <select name="category" class="form-select filter-select">
+                            <option value="All" <%= selectedCategory === 'All' ? 'selected' : '' %>>All Categories</option>
+                            <% categories.forEach(cat => { %>
+                            <option value="<%= cat %>" <%= selectedCategory === cat ? 'selected' : '' %>><%= cat %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label class="filter-label">Sort by Date</label>
+                        <select name="sort" class="form-select filter-select">
+                            <option value="asc" <%= sort === 'asc' ? 'selected' : '' %>>Earliest First</option>
+                            <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Latest First</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-filter-search flex-grow-1">
+                                <i class="bi bi-funnel-fill me-1"></i>Filter
+                            </button>
+                            <a href="/events" class="btn btn-filter-clear" title="Clear filters">
+                                <i class="bi bi-x-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="events-results-header">
+            <p class="results-count">
+                <strong><%= events.length %></strong> event<%= events.length !== 1 ? 's' : '' %> found
+                <% if (search || selectedCategory !== 'All') { %>
+                    <span class="results-filter-tag">
+                        <% if (search) { %><span class="tag">«<%= search %>»</span><% } %>
+                        <% if (selectedCategory !== 'All') { %><span class="tag"><%= selectedCategory %></span><% } %>
+                    </span>
+                <% } %>
+            </p>
+            <a href="/events/create" class="btn btn-create-event">
+                <i class="bi bi-plus-lg me-1"></i>New Event
+            </a>
+        </div>
+
+        <% if (events.length === 0) { %>
+        <div class="empty-state">
+            <div class="empty-icon"><i class="bi bi-search-heart"></i></div>
+            <h3>No events found</h3>
+            <p>Try adjusting your filters or create a new event.</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="/events" class="btn btn-outline-custom">Clear Filters</a>
+                <a href="/events/create" class="btn btn-primary-custom">Create Event</a>
+            </div>
+        </div>
+        <% } else { %>
+        <div class="events-grid">
+            <% events.forEach(event => { %>
+                <%- include('../partials/eventCard', { event }) %>
+            <% }) %>
+        </div>
+        <% } %>
+    </div>
+</section>

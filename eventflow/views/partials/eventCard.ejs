@@ -1,0 +1,47 @@
+<div class="event-card">
+    <div class="event-card-image">
+        <img src="<%= event.bannerImage || 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80' %>" alt="<%= event.name %>" loading="lazy">
+        <span class="event-badge badge-<%= event.category.toLowerCase().replace(' ', '-') %>"><%= event.category %></span>
+        <span class="event-status status-<%= event.status.toLowerCase() %>"><%= event.status %></span>
+    </div>
+    <div class="event-card-body">
+        <h5 class="event-title"><%= event.name %></h5>
+        <p class="event-description"><%= event.description.length > 100 ? event.description.substring(0, 100) + '...' : event.description %></p>
+        <div class="event-meta">
+            <div class="meta-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span><%= event.venue %></span>
+            </div>
+            <div class="meta-item">
+                <i class="bi bi-calendar3"></i>
+                <span><%= formatDate(event.eventDate) %></span>
+            </div>
+            <div class="meta-item">
+                <i class="bi bi-clock-fill"></i>
+                <span><%= formatTime(event.eventTime) %></span>
+            </div>
+            <div class="meta-item">
+                <i class="bi bi-people-fill"></i>
+                <span><%= event.maxParticipants %> seats</span>
+            </div>
+        </div>
+        <div class="event-card-footer">
+            <div class="event-price">
+                <%= event.ticketPrice === 0 ? '<span class="price-free">Free</span>' : `<span class="price-amount">$${parseFloat(event.ticketPrice).toFixed(2)}</span>` %>
+            </div>
+            <div class="event-actions">
+                <a href="/events/<%= event._id %>" class="btn btn-card-view">
+                    <i class="bi bi-eye-fill"></i>
+                </a>
+                <a href="/events/<%= event._id %>/edit" class="btn btn-card-edit">
+                    <i class="bi bi-pencil-fill"></i>
+                </a>
+                <form action="/events/<%= event._id %>?_method=DELETE" method="POST" class="d-inline delete-form">
+                    <button type="submit" class="btn btn-card-delete">
+                        <i class="bi bi-trash3-fill"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

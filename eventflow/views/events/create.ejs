@@ -1,0 +1,158 @@
+<section class="form-page-section">
+    <div class="container">
+        <div class="form-page-header">
+            <a href="/events" class="btn-back-inline"><i class="bi bi-arrow-left me-2"></i>Back to Events</a>
+            <div class="section-eyebrow">New Event</div>
+            <h1 class="form-page-title">Create an <span>Event</span></h1>
+            <p class="form-page-subtitle">Fill in the details below to publish your event</p>
+        </div>
+
+        <% if (errors && errors.length > 0) { %>
+        <div class="alert alert-form-error">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <ul class="mb-0 ps-3">
+                <% errors.forEach(error => { %>
+                <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+        <% } %>
+
+        <div class="form-card">
+            <form action="/events" method="POST" id="eventForm" novalidate>
+
+                <div class="form-section-divider">
+                    <span><i class="bi bi-info-circle me-2"></i>Basic Information</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <div class="form-floating-custom">
+                            <input type="text" class="form-control form-input" id="name" name="name" placeholder="Event Name" value="<%= formData.name || '' %>" required>
+                            <label for="name">Event Name <span class="required">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-floating-custom">
+                            <select class="form-select form-input" id="category" name="category" required>
+                                <option value="" disabled <%= !formData.category ? 'selected' : '' %>>Select Category</option>
+                                <% categories.forEach(cat => { %>
+                                <option value="<%= cat %>" <%= formData.category === cat ? 'selected' : '' %>><%= cat %></option>
+                                <% }) %>
+                            </select>
+                            <label for="category">Category <span class="required">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-floating-custom">
+                            <textarea class="form-control form-input form-textarea" id="description" name="description" placeholder="Event Description" required><%= formData.description || '' %></textarea>
+                            <label for="description">Event Description <span class="required">*</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-divider mt-4">
+                    <span><i class="bi bi-person-circle me-2"></i>Organizer & Venue</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-floating-custom">
+                            <input type="text" class="form-control form-input" id="organizerName" name="organizerName" placeholder="Organizer Name" value="<%= formData.organizerName || '' %>" required>
+                            <label for="organizerName">Organizer Name <span class="required">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating-custom">
+                            <input type="text" class="form-control form-input" id="venue" name="venue" placeholder="Venue" value="<%= formData.venue || '' %>" required>
+                            <label for="venue">Venue <span class="required">*</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-divider mt-4">
+                    <span><i class="bi bi-calendar3 me-2"></i>Date & Time</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="form-floating-custom">
+                            <input type="date" class="form-control form-input" id="eventDate" name="eventDate" value="<%= formData.eventDate ? formData.eventDate.toString().substring(0,10) : '' %>" required>
+                            <label for="eventDate">Event Date <span class="required">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-floating-custom">
+                            <input type="time" class="form-control form-input" id="eventTime" name="eventTime" value="<%= formData.eventTime || '' %>" required>
+                            <label for="eventTime">Event Time <span class="required">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-floating-custom">
+                            <select class="form-select form-input" id="status" name="status">
+                                <option value="Upcoming" <%= (!formData.status || formData.status === 'Upcoming') ? 'selected' : '' %>>Upcoming</option>
+                                <option value="Ongoing" <%= formData.status === 'Ongoing' ? 'selected' : '' %>>Ongoing</option>
+                                <option value="Completed" <%= formData.status === 'Completed' ? 'selected' : '' %>>Completed</option>
+                                <option value="Cancelled" <%= formData.status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                            </select>
+                            <label for="status">Status</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-divider mt-4">
+                    <span><i class="bi bi-ticket-perforated me-2"></i>Tickets & Capacity</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-floating-custom">
+                            <input type="number" class="form-control form-input" id="ticketPrice" name="ticketPrice" placeholder="0.00" min="0" step="0.01" value="<%= formData.ticketPrice !== undefined ? formData.ticketPrice : '' %>" required>
+                            <label for="ticketPrice">Ticket Price ($) — 0 for Free <span class="required">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating-custom">
+                            <input type="number" class="form-control form-input" id="maxParticipants" name="maxParticipants" placeholder="100" min="1" value="<%= formData.maxParticipants || '' %>" required>
+                            <label for="maxParticipants">Maximum Participants <span class="required">*</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-divider mt-4">
+                    <span><i class="bi bi-image me-2"></i>Event Banner</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <div class="form-floating-custom">
+                            <input type="url" class="form-control form-input" id="bannerImage" name="bannerImage" placeholder="Image URL" value="<%= formData.bannerImage || '' %>">
+                            <label for="bannerImage">Banner Image URL (Unsplash recommended)</label>
+                        </div>
+                        <div class="form-hint">
+                            <i class="bi bi-lightbulb-fill me-1"></i>
+                            Try: <code>https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=80</code>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-preview-box" id="imagePreviewBox">
+                            <img id="imagePreview" src="<%= formData.bannerImage || '' %>" alt="Preview" style="display: <%= formData.bannerImage ? 'block' : 'none' %>">
+                            <div class="image-preview-placeholder" id="imagePlaceholder" style="display: <%= formData.bannerImage ? 'none' : 'flex' %>">
+                                <i class="bi bi-image"></i>
+                                <span>Preview</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/events" class="btn btn-form-cancel">Cancel</a>
+                    <button type="submit" class="btn btn-form-submit">
+                        <i class="bi bi-rocket-takeoff-fill me-2"></i>
+                        Create Event
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
